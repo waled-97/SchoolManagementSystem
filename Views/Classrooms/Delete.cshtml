@@ -1,0 +1,17 @@
+@model Classroom
+@{ ViewData["Title"] = "حذف - الصفوف"; }
+<div class="delete-card">
+    <h2>تأكيد الحذف</h2>
+    <p>هل تريد حذف هذا السجل؟</p>
+    <div class="details-card">
+<div class="detail-row"><span>الاسم</span><strong>@Model.Name</strong></div>
+<div class="detail-row"><span>المرحلة</span><strong>@Model.AcademicStage?.Name</strong></div>
+<div class="detail-row"><span>السعة</span><strong>@Model.Capacity</strong></div>
+<div class="detail-row"><span>الوصف</span><strong>@Model.Description</strong></div>
+    </div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">حذف</button>
+        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+    </form>
+</div>

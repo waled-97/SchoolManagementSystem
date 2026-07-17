@@ -1,0 +1,9 @@
+@model Section
+@{ ViewData["Title"] = "تفاصيل - الشعب"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>الاسم</span><strong>@Model.Name</strong></div>
+<div class="detail-row"><span>الصف</span><strong>@Model.Classroom?.Name</strong></div>
+<div class="detail-row"><span>المعلم</span><strong>@Model.SupervisorTeacher?.FullName</strong></div>
+<div class="detail-row"><span>القاعة</span><strong>@Model.RoomNumber</strong></div>
+</div>

@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "اختيار نوع الدخول";
+    Layout = "_AuthLayout";
+}
+<div class="auth-page">
+    <div class="auth-panel selection-panel">
+        <div class="auth-head">
+            <img src="~/assets/images/logo-dark.png" onerror="this.style.display='none'" />
+            <h2>نظام إدارة المدرسة</h2>
+            <p>اختر نوع الحساب للانتقال إلى صفحة تسجيل الدخول</p>
+        </div>
+        <div class="role-grid">
+            <a asp-action="Login" asp-route-role="Admin" class="role-card"><img src="~/assets/images/admin.png" /><strong>مدير</strong><span>إدارة كاملة للنظام</span></a>
+            <a asp-action="Login" asp-route-role="Teacher" class="role-card"><img src="~/assets/images/teacher.png" /><strong>معلم</strong><span>مواد ودرجات وحضور</span></a>
+            <a asp-action="Login" asp-route-role="Student" class="role-card"><img src="~/assets/images/student.png" /><strong>طالب</strong><span>مقررات ودرجات</span></a>
+            <a asp-action="Login" asp-route-role="Parent" class="role-card"><img src="~/assets/images/parent.png" /><strong>ولي أمر</strong><span>متابعة الأبناء</span></a>
+        </div>
+    </div>
+</div>

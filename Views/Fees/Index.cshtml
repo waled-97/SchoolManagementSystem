@@ -1,0 +1,39 @@
+@model IEnumerable<FeeInvoice>
+@{ ViewData["Title"] = "الرسوم والفواتير"; }
+<div class="page-actions">
+    <div><h2>الرسوم والفواتير</h2><p>إدارة البيانات مع ربط الجداول المرتبطة.</p></div>
+    <a asp-action="Create" class="btn btn-primary">إضافة جديد</a>
+</div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr>
+                <th>الطالب</th>
+                <th>العنوان</th>
+                <th>المبلغ</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+                <th>الاستحقاق</th>
+                <th>الحالة</th>
+            <th>إجراءات</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student?.FullName</td>
+                <td>@item.Title</td>
+                <td>@item.Amount</td>
+                <td>@item.PaidAmount</td>
+                <td>@item.Remaining</td>
+                <td>@item.DueDate</td>
+                <td>@item.Status</td>
+                <td class="actions">
+                    <a asp-action="Details" asp-route-id="@item.Id">عرض</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="danger">حذف</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

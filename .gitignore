@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+**/bin/
+**/obj/
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Node packages
+node_modules/
+
+# Local configuration
+appsettings.Development.json
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Local database files
+*.mdf
+*.ldf

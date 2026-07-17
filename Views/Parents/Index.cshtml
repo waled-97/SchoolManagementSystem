@@ -1,0 +1,35 @@
+@model IEnumerable<ParentGuardian>
+@{ ViewData["Title"] = "أولياء الأمور"; }
+<div class="page-actions">
+    <div><h2>أولياء الأمور</h2><p>إدارة البيانات مع ربط الجداول المرتبطة.</p></div>
+    <a asp-action="Create" class="btn btn-primary">إضافة جديد</a>
+</div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr>
+                <th>الاسم الكامل</th>
+                <th>البريد الإلكتروني</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+                <th>صلة القرابة</th>
+            <th>إجراءات</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+                <td>@item.Relation</td>
+                <td class="actions">
+                    <a asp-action="Details" asp-route-id="@item.Id">عرض</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="danger">حذف</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

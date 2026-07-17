@@ -1,0 +1,19 @@
+@model Student
+@{ ViewData["Title"] = "حذف - الطلاب"; }
+<div class="delete-card">
+    <h2>تأكيد الحذف</h2>
+    <p>هل تريد حذف هذا السجل؟</p>
+    <div class="details-card">
+<div class="detail-row"><span>الاسم الكامل</span><strong>@Model.FullName</strong></div>
+<div class="detail-row"><span>رقم الطالب</span><strong>@Model.StudentNumber</strong></div>
+<div class="detail-row"><span>الشعبة</span><strong>@Model.Section?.Name</strong></div>
+<div class="detail-row"><span>ولي الأمر</span><strong>@Model.ParentGuardian?.FullName</strong></div>
+<div class="detail-row"><span>الفصل</span><strong>@Model.Semester</strong></div>
+<div class="detail-row"><span>تاريخ التسجيل</span><strong>@Model.EnrollmentDate</strong></div>
+    </div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">حذف</button>
+        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+    </form>
+</div>

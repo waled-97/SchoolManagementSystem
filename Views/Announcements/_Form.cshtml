@@ -1,0 +1,51 @@
+@model Announcement
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="form-grid">
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" type="text" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group wide">
+        <label asp-for="Body"></label>
+        <textarea asp-for="Body" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Body" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Audience"></label>
+        <select asp-for="Audience" class="form-control" asp-items="ViewBag.AudienceOptions">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="Audience" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PublishDate"></label>
+        <input asp-for="PublishDate" type="date" class="form-control" />
+        <span asp-validation-for="PublishDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="AcademicStageId"></label>
+        <select asp-for="AcademicStageId" class="form-control" asp-items="ViewBag.AcademicStageId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="AcademicStageId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ClassroomId"></label>
+        <select asp-for="ClassroomId" class="form-control" asp-items="ViewBag.ClassroomId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="ClassroomId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="SectionId"></label>
+        <select asp-for="SectionId" class="form-control" asp-items="ViewBag.SectionId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="SectionId" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-light">رجوع</a>
+</div>

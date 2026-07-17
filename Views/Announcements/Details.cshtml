@@ -1,0 +1,11 @@
+@model Announcement
+@{ ViewData["Title"] = "تفاصيل - الإعلانات"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>الفئة</span><strong>@Model.Audience</strong></div>
+<div class="detail-row"><span>المرحلة</span><strong>@Model.AcademicStage?.Name</strong></div>
+<div class="detail-row"><span>الصف</span><strong>@Model.Classroom?.Name</strong></div>
+<div class="detail-row"><span>الشعبة</span><strong>@Model.Section?.Name</strong></div>
+<div class="detail-row"><span>تاريخ النشر</span><strong>@Model.PublishDate</strong></div>
+</div>

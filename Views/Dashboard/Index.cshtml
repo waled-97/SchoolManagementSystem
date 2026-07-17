@@ -1,0 +1,44 @@
+@{
+    var role = (string?)ViewBag.Role ?? "Student";
+}
+
+@if (role == "Admin")
+{
+    <div class="page-intro admin-intro">
+        <div><h2>لوحة المدير</h2><p>إدارة كاملة للنظام: المستخدمون، الجداول، الطلاب، المعلمون، الرسوم، والتقارير.</p></div>
+        <span class="role-chip">Admin</span>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card"><span>الطلاب</span><strong>@ViewBag.Students</strong><small>طلاب مسجلون</small></div>
+        <div class="stat-card"><span>المعلمون</span><strong>@ViewBag.Teachers</strong><small>كادر تدريسي</small></div>
+        <div class="stat-card"><span>المقررات</span><strong>@ViewBag.Courses</strong><small>مقررات مرتبطة</small></div>
+        <div class="stat-card"><span>التسجيلات</span><strong>@ViewBag.Enrollments</strong><small>طلاب ضمن مقررات</small></div>
+    </div>
+    <div class="dashboard-grid">
+        <div class="panel"><h3>آخر الطلاب</h3><table class="table"><thead><tr><th>الطالب</th><th>الشعبة</th><th>الصف</th></tr></thead><tbody>
+        @foreach (var s in ViewBag.RecentStudents) { <tr><td>@s.FullName</td><td>@s.Section?.Name</td><td>@s.Section?.Classroom?.Name</td></tr> }
+        </tbody></table></div>
+        <div class="panel"><h3>آخر الدرجات</h3><table class="table"><thead><tr><th>الطالب</th><th>المقرر</th><th>الدرجة</th></tr></thead><tbody>
+        @foreach (var g in ViewBag.RecentGrades) { <tr><td>@g.Student?.FullName</td><td>@g.Course?.Title</td><td><span class="badge">@g.Score</span></td></tr> }
+        </tbody></table></div>
+    </div>
+    <div class="panel finance-panel"><h3>ملخص الرسوم</h3><div class="finance-row"><span>إجمالي الرسوم</span><strong>@ViewBag.Fees $</strong></div><div class="finance-row"><span>المدفوع</span><strong>@ViewBag.Paid $</strong></div><div class="finance-row"><span>المتبقي</span><strong>@(ViewBag.Fees - ViewBag.Paid) $</strong></div></div>
+}
+else if (role == "Teacher")
+{
+    <div class="page-intro teacher-intro"><div><h2>لوحة المعلم</h2><p>تعرض فقط مقرراتك، طلاب شعبك، الدرجات والاختبارات الخاصة بك.</p></div><span class="role-chip">Teacher</span></div>
+    <div class="stats-grid"><div class="stat-card"><span>مقرراتي</span><strong>@ViewBag.MyCourses.Count</strong><small>مقررات مرتبطة بك</small></div><div class="stat-card"><span>طلابي</span><strong>@ViewBag.MyStudents.Count</strong><small>ضمن شعبك</small></div><div class="stat-card"><span>اختباراتي</span><strong>@ViewBag.MyQuizzes.Count</strong><small>اختبارات خاصة بك</small></div><div class="stat-card"><span>حصصي</span><strong>@ViewBag.MyOnlineClasses.Count</strong><small>حصص أونلاين</small></div></div>
+    <div class="dashboard-grid"><div class="panel"><h3>مقرراتي</h3><table class="table"><thead><tr><th>المقرر</th><th>الشعبة</th><th>الفصل</th></tr></thead><tbody>@foreach (var c in ViewBag.MyCourses) { <tr><td>@c.Title</td><td>@c.Section?.Name</td><td>@c.Semester</td></tr> }</tbody></table></div><div class="panel"><h3>درجات مدخلة حديثاً</h3><table class="table"><thead><tr><th>الطالب</th><th>المقرر</th><th>الدرجة</th></tr></thead><tbody>@foreach (var g in ViewBag.MyGrades) { <tr><td>@g.Student?.FullName</td><td>@g.Course?.Title</td><td><span class="badge">@g.Score</span></td></tr> }</tbody></table></div></div>
+}
+else if (role == "Parent")
+{
+    <div class="page-intro parent-intro"><div><h2>لوحة ولي الأمر</h2><p>متابعة الأبناء فقط: الدرجات، الحضور، والرسوم. لا يوجد صلاحيات إدارة.</p></div><span class="role-chip">Parent</span></div>
+    <div class="stats-grid"><div class="stat-card"><span>الأبناء</span><strong>@ViewBag.Children.Count</strong><small>مرتبطون بحسابك</small></div><div class="stat-card"><span>الدرجات</span><strong>@ViewBag.ChildrenGrades.Count</strong><small>درجات الأبناء</small></div><div class="stat-card"><span>الفواتير</span><strong>@ViewBag.ChildrenFees.Count</strong><small>رسوم مستحقة</small></div><div class="stat-card"><span>الحضور</span><strong>@ViewBag.ChildrenAttendance.Count</strong><small>سجلات حديثة</small></div></div>
+    <div class="dashboard-grid"><div class="panel"><h3>الأبناء</h3><table class="table"><thead><tr><th>الاسم</th><th>الصف</th><th>الشعبة</th></tr></thead><tbody>@foreach (var s in ViewBag.Children) { <tr><td>@s.FullName</td><td>@s.Section?.Classroom?.Name</td><td>@s.Section?.Name</td></tr> }</tbody></table></div><div class="panel"><h3>درجات الأبناء</h3><table class="table"><thead><tr><th>الطالب</th><th>المقرر</th><th>الدرجة</th></tr></thead><tbody>@foreach (var g in ViewBag.ChildrenGrades) { <tr><td>@g.Student?.FullName</td><td>@g.Course?.Title</td><td><span class="badge">@g.Score</span></td></tr> }</tbody></table></div></div>
+}
+else
+{
+    <div class="page-intro student-intro"><div><h2>لوحة الطالب</h2><p>عرض مقرراتك ودرجاتك وحضورك ورسومك فقط. لا يوجد صلاحيات تعديل أو حذف.</p></div><span class="role-chip">Student</span></div>
+    <div class="stats-grid"><div class="stat-card"><span>مقرراتي</span><strong>@ViewBag.MyCourses.Count</strong><small>مسجل بها</small></div><div class="stat-card"><span>درجاتي</span><strong>@ViewBag.MyGrades.Count</strong><small>درجة مسجلة</small></div><div class="stat-card"><span>GPA</span><strong>@ViewBag.Gpa</strong><small>المعدل الفصلي</small></div><div class="stat-card"><span>رسومي</span><strong>@ViewBag.MyFees.Count</strong><small>فواتير</small></div></div>
+    <div class="dashboard-grid"><div class="panel"><h3>مقرراتي</h3><table class="table"><thead><tr><th>المقرر</th><th>المعلم</th><th>الفصل</th></tr></thead><tbody>@foreach (var e in ViewBag.MyCourses) { <tr><td>@e.Course?.Title</td><td>@e.Course?.Teacher?.FullName</td><td>@e.Semester</td></tr> }</tbody></table></div><div class="panel"><h3>درجاتي</h3><table class="table"><thead><tr><th>المقرر</th><th>الدرجة</th><th>التقدير</th></tr></thead><tbody>@foreach (var g in ViewBag.MyGrades) { <tr><td>@g.Course?.Title</td><td><span class="badge">@g.Score</span></td><td>@g.LetterGrade</td></tr> }</tbody></table></div></div>
+}

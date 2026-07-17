@@ -1,0 +1,8 @@
+@model AcademicStage
+@{ ViewData["Title"] = "تفاصيل - المراحل الدراسية"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>الاسم</span><strong>@Model.Name</strong></div>
+<div class="detail-row"><span>الوصف</span><strong>@Model.Description</strong></div>
+<div class="detail-row"><span>الترتيب</span><strong>@Model.Order</strong></div>
+</div>

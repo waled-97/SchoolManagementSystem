@@ -1,0 +1,10 @@
+@model ParentGuardian
+@{ ViewData["Title"] = "تفاصيل - أولياء الأمور"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>الاسم الكامل</span><strong>@Model.FullName</strong></div>
+<div class="detail-row"><span>البريد الإلكتروني</span><strong>@Model.Email</strong></div>
+<div class="detail-row"><span>الهاتف</span><strong>@Model.Phone</strong></div>
+<div class="detail-row"><span>العنوان</span><strong>@Model.Address</strong></div>
+<div class="detail-row"><span>صلة القرابة</span><strong>@Model.Relation</strong></div>
+</div>

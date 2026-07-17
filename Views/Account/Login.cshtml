@@ -1,0 +1,37 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = "_AuthLayout";
+    var roleName = Model.Role switch { "Admin" => "مدير", "Teacher" => "معلم", "Parent" => "ولي أمر", _ => "طالب" };
+}
+<div class="auth-page login-page">
+    <div class="login-card">
+        <div class="login-visual">
+            <img src="~/assets/images/login-inner-bg.jpg" />
+            <div class="login-overlay"><h2>مرحباً بك</h2><p>دخول @roleName إلى نظام المدرسة</p></div>
+        </div>
+        <form asp-action="Login" method="post" class="login-form">
+            <h3>تسجيل الدخول</h3>
+            <p>نوع الحساب: <strong>@roleName</strong></p>
+            <input type="hidden" asp-for="Role" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" placeholder="******" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <label class="check-line"><input asp-for="RememberMe" /> تذكرني</label>
+            <button type="submit" class="btn btn-primary w-100">دخول</button>
+            <div class="auth-links">
+                <a asp-action="Selection">تغيير نوع الحساب</a>
+                <a asp-action="Register" asp-route-role="@Model.Role">إنشاء حساب جديد</a>
+            </div>
+            <div class="demo-info">
+                <strong>حسابات جاهزة:</strong><br />
+                admin@school.test / teacher@school.test / student@school.test / parent@school.test<br />
+                كلمة المرور: 123456
+            </div>
+        </form>
+    </div>
+</div>

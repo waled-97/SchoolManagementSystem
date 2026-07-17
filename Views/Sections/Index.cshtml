@@ -1,0 +1,33 @@
+@model IEnumerable<Section>
+@{ ViewData["Title"] = "الشعب"; }
+<div class="page-actions">
+    <div><h2>الشعب</h2><p>إدارة البيانات مع ربط الجداول المرتبطة.</p></div>
+    <a asp-action="Create" class="btn btn-primary">إضافة جديد</a>
+</div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr>
+                <th>الاسم</th>
+                <th>الصف</th>
+                <th>المعلم</th>
+                <th>القاعة</th>
+            <th>إجراءات</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Classroom?.Name</td>
+                <td>@item.SupervisorTeacher?.FullName</td>
+                <td>@item.RoomNumber</td>
+                <td class="actions">
+                    <a asp-action="Details" asp-route-id="@item.Id">عرض</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="danger">حذف</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

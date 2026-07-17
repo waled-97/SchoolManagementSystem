@@ -1,0 +1,11 @@
+@model Student
+@{ ViewData["Title"] = "تفاصيل - الطلاب"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>الاسم الكامل</span><strong>@Model.FullName</strong></div>
+<div class="detail-row"><span>رقم الطالب</span><strong>@Model.StudentNumber</strong></div>
+<div class="detail-row"><span>الشعبة</span><strong>@Model.Section?.Name</strong></div>
+<div class="detail-row"><span>ولي الأمر</span><strong>@Model.ParentGuardian?.FullName</strong></div>
+<div class="detail-row"><span>الفصل</span><strong>@Model.Semester</strong></div>
+<div class="detail-row"><span>تاريخ التسجيل</span><strong>@Model.EnrollmentDate</strong></div>
+</div>

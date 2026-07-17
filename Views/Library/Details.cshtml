@@ -1,0 +1,10 @@
+@model BookItem
+@{ ViewData["Title"] = "تفاصيل - المكتبة"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>المؤلف</span><strong>@Model.Author</strong></div>
+<div class="detail-row"><span>التصنيف</span><strong>@Model.Category</strong></div>
+<div class="detail-row"><span>نسخ</span><strong>@Model.Copies</strong></div>
+<div class="detail-row"><span>الرف</span><strong>@Model.ShelfCode</strong></div>
+</div>

@@ -1,0 +1,32 @@
+@model Section
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="form-grid">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" type="text" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ClassroomId"></label>
+        <select asp-for="ClassroomId" class="form-control" asp-items="ViewBag.ClassroomId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="ClassroomId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="SupervisorTeacherId"></label>
+        <select asp-for="SupervisorTeacherId" class="form-control" asp-items="ViewBag.SupervisorTeacherId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="SupervisorTeacherId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="RoomNumber"></label>
+        <input asp-for="RoomNumber" type="text" class="form-control" />
+        <span asp-validation-for="RoomNumber" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-light">رجوع</a>
+</div>

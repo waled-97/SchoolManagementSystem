@@ -1,0 +1,18 @@
+@model Quiz
+@{ ViewData["Title"] = "حذف - الاختبارات"; }
+<div class="delete-card">
+    <h2>تأكيد الحذف</h2>
+    <p>هل تريد حذف هذا السجل؟</p>
+    <div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>المادة</span><strong>@Model.Subject?.Name</strong></div>
+<div class="detail-row"><span>المعلم</span><strong>@Model.Teacher?.FullName</strong></div>
+<div class="detail-row"><span>تاريخ الاختبار</span><strong>@Model.QuizDate</strong></div>
+<div class="detail-row"><span>الدرجة العظمى</span><strong>@Model.MaxScore</strong></div>
+    </div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">حذف</button>
+        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+    </form>
+</div>

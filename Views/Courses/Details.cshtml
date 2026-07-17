@@ -1,0 +1,12 @@
+@model Course
+@{ ViewData["Title"] = "تفاصيل - المقررات"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>الكود</span><strong>@Model.Code</strong></div>
+<div class="detail-row"><span>المادة</span><strong>@Model.Subject?.Name</strong></div>
+<div class="detail-row"><span>المعلم</span><strong>@Model.Teacher?.FullName</strong></div>
+<div class="detail-row"><span>الشعبة</span><strong>@Model.Section?.Name</strong></div>
+<div class="detail-row"><span>الساعات</span><strong>@Model.Credits</strong></div>
+<div class="detail-row"><span>الفصل</span><strong>@Model.Semester</strong></div>
+</div>

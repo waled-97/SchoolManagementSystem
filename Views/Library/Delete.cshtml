@@ -1,0 +1,18 @@
+@model BookItem
+@{ ViewData["Title"] = "حذف - المكتبة"; }
+<div class="delete-card">
+    <h2>تأكيد الحذف</h2>
+    <p>هل تريد حذف هذا السجل؟</p>
+    <div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>المؤلف</span><strong>@Model.Author</strong></div>
+<div class="detail-row"><span>التصنيف</span><strong>@Model.Category</strong></div>
+<div class="detail-row"><span>نسخ</span><strong>@Model.Copies</strong></div>
+<div class="detail-row"><span>الرف</span><strong>@Model.ShelfCode</strong></div>
+    </div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button class="btn btn-danger">حذف</button>
+        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+    </form>
+</div>

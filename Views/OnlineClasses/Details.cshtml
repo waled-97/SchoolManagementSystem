@@ -1,0 +1,11 @@
+@model OnlineClass
+@{ ViewData["Title"] = "تفاصيل - الحصص الأونلاين"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>العنوان</span><strong>@Model.Title</strong></div>
+<div class="detail-row"><span>المعلم</span><strong>@Model.Teacher?.FullName</strong></div>
+<div class="detail-row"><span>المادة</span><strong>@Model.Subject?.Name</strong></div>
+<div class="detail-row"><span>الشعبة</span><strong>@Model.Section?.Name</strong></div>
+<div class="detail-row"><span>رابط الاجتماع</span><strong>@Model.MeetingUrl</strong></div>
+<div class="detail-row"><span>وقت البداية</span><strong>@Model.StartsAt</strong></div>
+</div>

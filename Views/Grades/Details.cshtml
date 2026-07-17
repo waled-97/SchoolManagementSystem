@@ -1,0 +1,10 @@
+@model Grade
+@{ ViewData["Title"] = "تفاصيل - الدرجات"; }
+<div class="page-actions"><h2>تفاصيل السجل</h2><a asp-action="Index" class="btn btn-light">رجوع</a></div>
+<div class="details-card">
+<div class="detail-row"><span>الطالب</span><strong>@Model.Student?.FullName</strong></div>
+<div class="detail-row"><span>المقرر</span><strong>@Model.Course?.Title</strong></div>
+<div class="detail-row"><span>الفصل</span><strong>@Model.Semester</strong></div>
+<div class="detail-row"><span>الدرجة</span><strong>@Model.Score</strong></div>
+<div class="detail-row"><span>التقدير</span><strong>@Model.LetterGrade</strong></div>
+</div>

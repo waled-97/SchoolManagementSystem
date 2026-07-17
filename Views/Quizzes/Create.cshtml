@@ -1,0 +1,6 @@
+@model Quiz
+@{ ViewData["Title"] = "إضافة - الاختبارات"; }
+<h2>إضافة جديد</h2>
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+</form>

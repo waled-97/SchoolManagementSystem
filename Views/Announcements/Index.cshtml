@@ -1,0 +1,37 @@
+@model IEnumerable<Announcement>
+@{ ViewData["Title"] = "الإعلانات"; }
+<div class="page-actions">
+    <div><h2>الإعلانات</h2><p>إدارة البيانات مع ربط الجداول المرتبطة.</p></div>
+    <a asp-action="Create" class="btn btn-primary">إضافة جديد</a>
+</div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr>
+                <th>العنوان</th>
+                <th>الفئة</th>
+                <th>المرحلة</th>
+                <th>الصف</th>
+                <th>الشعبة</th>
+                <th>تاريخ النشر</th>
+            <th>إجراءات</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Audience</td>
+                <td>@item.AcademicStage?.Name</td>
+                <td>@item.Classroom?.Name</td>
+                <td>@item.Section?.Name</td>
+                <td>@item.PublishDate</td>
+                <td class="actions">
+                    <a asp-action="Details" asp-route-id="@item.Id">عرض</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="danger">حذف</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

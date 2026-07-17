@@ -1,0 +1,44 @@
+@model OnlineClass
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="form-grid">
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" type="text" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="TeacherId"></label>
+        <select asp-for="TeacherId" class="form-control" asp-items="ViewBag.TeacherId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="TeacherId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="SubjectId"></label>
+        <select asp-for="SubjectId" class="form-control" asp-items="ViewBag.SubjectId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="SubjectId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="SectionId"></label>
+        <select asp-for="SectionId" class="form-control" asp-items="ViewBag.SectionId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="SectionId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="MeetingUrl"></label>
+        <input asp-for="MeetingUrl" type="text" class="form-control" />
+        <span asp-validation-for="MeetingUrl" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="StartsAt"></label>
+        <input asp-for="StartsAt" type="datetime-local" class="form-control" />
+        <span asp-validation-for="StartsAt" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-light">رجوع</a>
+</div>

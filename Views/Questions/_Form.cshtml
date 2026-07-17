@@ -1,0 +1,40 @@
+@model Question
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="form-grid">
+    <div class="form-group">
+        <label asp-for="QuizId"></label>
+        <select asp-for="QuizId" class="form-control" asp-items="ViewBag.QuizId">
+            <option value="">-- اختر --</option>
+        </select>
+        <span asp-validation-for="QuizId" class="text-danger"></span>
+    </div>
+    <div class="form-group wide">
+        <label asp-for="Text"></label>
+        <textarea asp-for="Text" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Text" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="OptionA"></label>
+        <input asp-for="OptionA" type="text" class="form-control" />
+        <span asp-validation-for="OptionA" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="OptionB"></label>
+        <input asp-for="OptionB" type="text" class="form-control" />
+        <span asp-validation-for="OptionB" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CorrectAnswer"></label>
+        <input asp-for="CorrectAnswer" type="text" class="form-control" />
+        <span asp-validation-for="CorrectAnswer" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Points"></label>
+        <input asp-for="Points" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Points" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-light">رجوع</a>
+</div>
